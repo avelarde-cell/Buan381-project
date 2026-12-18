@@ -11,33 +11,22 @@ One self-contained interactive HTML activity (`index.html`) that teaches a reade
 
 Both tasks live in this one repository and in the one page, as the instructions require.
 
-## Instructions
-
-The full assignment is in [`docs/`](docs/):
-
-- [`docs/project-instructions.md`](docs/project-instructions.md): Markdown copy, with the example screenshots in `docs/img/`
-- [`docs/project-instructions.html`](docs/project-instructions.html): the original file as distributed
-
 ## Layout
 
 ```text
 buan381-project/
-  index.html        the interactive activity (served by GitHub Pages); built, do not edit by hand
-  README.md         this file
+  index.html        the interactive activity (served by GitHub Pages)
+  README.md         what the project is and how to run the scripts
   codebook.md       data sources and every cleaning step
   prompt-log.md     the prompts that produced the final page
-  data/
+  data/             raw and cleaned .csv files
     raw/            untouched downloads
     clean/          cleaned .csv files embedded in the page, and the exported partitions
-  scripts/
-    clean_data.py       raw data -> cleaned data
-    build_page.py       src/ + cleaned data + scripts -> index.html
+  scripts/          replication.R and replication.py
     replication.py      reproduces every number on the page (Python)
     replication.R       the same in R
-    page_defaults.csv   the page's values at the default settings
-  src/              the page's source: markup, styles, and JavaScript
-  tools/            Node helpers that run the page's own calculations outside the browser
-  docs/             project instructions
+    page_defaults.csv   the page's values at the default settings, read by both replication scripts
+    clean_data.py       raw data -> cleaned data
 ```
 
 ## The models
@@ -49,12 +38,10 @@ buan381-project/
 
 Defaults: seed 381, 70% training share, K = 5 folds.
 
-## Rebuilding
+## Cleaning the data
 
 ```text
 python scripts/clean_data.py      # data/raw -> data/clean (standard library only)
-node tools/dump_defaults.js       # page calculations -> scripts/page_defaults.csv and the partition files
-python scripts/build_page.py      # everything -> index.html
 ```
 
 `clean_data.py` prints the row count after every cleaning step; the same steps are recorded in [`codebook.md`](codebook.md). `index.html` is a single self-contained file: the data, styles, scripts, and the text of both replication scripts are embedded, and it opens offline by double-clicking.
